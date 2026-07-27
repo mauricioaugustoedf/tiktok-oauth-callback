@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>TikTok OAuth Callback</title>
+<style>
+  body { font-family: system-ui, sans-serif; background: #111; color: #eee; padding: 40px; }
+  .box { max-width: 600px; margin: 0 auto; background: #1c1c1c; border-radius: 12px; padding: 24px; }
+  code { display: block; background: #000; color: #0f0; padding: 12px; border-radius: 8px; word-break: break-all; margin: 8px 0; user-select: all; }
+  h2 { margin-top: 0; }
+  .label { color: #999; font-size: 13px; margin-top: 16px; }
+</style>
+</head>
+<body>
+  <div class="box">
+    <h2>Autorização recebida</h2>
+    <p>Copie o valor de <b>code</b> abaixo e cole no terminal quando o script pedir.</p>
+    <div class="label">code</div>
+    <code id="code">—</code>
+    <div class="label">state</div>
+    <code id="state">—</code>
+  </div>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    document.getElementById("code").textContent = params.get("code") || "(nenhum code encontrado na URL)";
+    document.getElementById("state").textContent = params.get("state") || "—";
+  </script>
+</body>
+</html>
